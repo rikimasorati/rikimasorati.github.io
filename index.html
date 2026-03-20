@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.gate { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 32px; width: 320px; text-align: center; }
+.gate h1 { font-size: 16px; margin-bottom: 20px; color: #f0f6fc; }
+.gate input { width: 100%; padding: 10px 14px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+  color: #f0f6fc; font-size: 16px; text-align: center; letter-spacing: 2px; outline: none; }
+.gate input:focus { border-color: #58a6ff; }
+.gate .err { color: #f85149; font-size: 12px; margin-top: 10px; display: none; }
+.gate .hint { color: #8b949e; font-size: 11px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="gate">
+  <h1>&#128274;</h1>
+  <input type="password" id="pw" placeholder="password" autofocus>
+  <div class="err" id="err">wrong password</div>
+  <div class="hint">press enter</div>
+</div>
+<script>
+const H = async (s) => {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2,'0')).join('').slice(0,16);
+};
+document.getElementById('pw').addEventListener('keydown', async (e) => {
+  if (e.key !== 'Enter') return;
+  const h = await H(e.target.value);
+  const url = 'd_' + h + '.html';
+  try {
+    const r = await fetch(url, {method:'HEAD'});
+    if (r.ok) { sessionStorage.setItem('_a', '1'); window.location.href = url; }
+    else { throw 0; }
+  } catch { document.getElementById('err').style.display = 'block'; }
+});
+</script>
+</body>
+</html>
