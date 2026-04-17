@@ -2,8 +2,15 @@
   {
     "name": "Body Composition",
     "url": "https://rikimasorati.github.io/body-composition/",
-    "description": "Pollock 7-skinfold assessments \u2014 tracking since Aug 2023",
+    "description": "Body composition tracking - Pollock 7-skinfold assessments",
     "repo": "body-composition",
-    "_updated": "2026-03-20"
+    "_updated": "2026-04-17"
+  },
+  {
+    "name": "Schneider",
+    "url": "https://rikimasorati.github.io/schneider/",
+    "description": "",
+    "repo": "schneider",
+    "_updated": "2026-04-17"
   }
 ]
