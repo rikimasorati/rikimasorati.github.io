@@ -1,16 +1,16 @@
 [
   {
-    "name": "Body Composition",
-    "url": "https://rikimasorati.github.io/body-composition/",
-    "description": "Body composition tracking - Pollock 7-skinfold assessments",
-    "repo": "body-composition",
-    "_updated": "2026-04-17"
+    "name": "Goal Ch Site",
+    "url": "https://rikimasorati.github.io/goal-ch-site/",
+    "description": "Static site for goal-ch.com",
+    "repo": "goal-ch-site",
+    "_updated": "2026-11-08"
   },
   {
     "name": "Schneider",
     "url": "https://rikimasorati.github.io/schneider/",
     "description": "",
     "repo": "schneider",
-    "_updated": "2026-04-17"
+    "_updated": "2026-11-08"
   }
 ]
